@@ -1,0 +1,11 @@
+# Images and styles are content-addressed by deploy; cache them hard.
+/images/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/css/*
+  Cache-Control: public, max-age=604800
+
+/js/*
+  Cache-Control: public, max-age=604800
+
+# HTML keeps the default revalidate-every-time behaviour so edits go live instantly.

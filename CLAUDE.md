@@ -10,24 +10,37 @@ This is a static website for "26 Hillside Laundry", a pickup/delivery laundry se
 
 ```
 /
-├── index.html          # Main HTML file - single page website
-├── css/
-│   └── styles.css     # Main CSS file with responsive design
-├── js/
-│   └── script.js      # JavaScript for mobile navigation and testimonial slider
-├── images/            # Image assets (SVG logos, hero image, favicon)
-├── robots.txt         # SEO robots file
-├── sitemap.xml        # SEO sitemap
-└── README.md          # Basic project documentation
+├── public/             # Served directory - everything here is public
+│   ├── index.html      # Main HTML file - single page website
+│   ├── css/
+│   │   └── styles.css  # Main CSS file with responsive design
+│   ├── js/
+│   │   └── script.js   # JavaScript for mobile navigation and testimonial slider
+│   ├── images/         # Image assets (SVG logos, hero image, favicon)
+│   ├── robots.txt      # SEO robots file
+│   ├── sitemap.xml     # SEO sitemap
+│   ├── _redirects      # Cloudflare redirect rules (www -> apex)
+│   └── _headers        # Cloudflare cache-control rules
+├── wrangler.jsonc      # Cloudflare Workers deploy config
+└── README.md           # Basic project documentation
 ```
+
+**Important:** only files inside `public/` are deployed. Never move site
+assets to the repo root - that would place `.git` inside the served
+directory and publish the repository history.
 
 ## Development Commands
 
 This is a static website project. No build tools or test runners are configured.
 
 **Running the project:**
-- Open `index.html` directly in a web browser
-- Use a local HTTP server like `python -m http.server` or `npx serve .` for testing
+- Open `public/index.html` directly in a web browser
+- Or run `npx wrangler dev` to serve it exactly as Cloudflare will
+
+**Deploying:**
+- `npx wrangler deploy` - deploys `public/` to the `laundry-web-mom` Worker
+- Hosted on Cloudflare Workers (Static Assets), domain `26hillsidelaundry.com.my`
+- Registrar is Shinjiru; DNS is Cloudflare
 
 **Dependencies:**
 - Font Awesome (CDN) - for icons
