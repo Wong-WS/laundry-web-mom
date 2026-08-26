@@ -19,7 +19,6 @@ This is a static website for "26 Hillside Laundry", a pickup/delivery laundry se
 │   ├── images/         # Image assets (SVG logos, hero image, favicon)
 │   ├── robots.txt      # SEO robots file
 │   ├── sitemap.xml     # SEO sitemap
-│   ├── _redirects      # Cloudflare redirect rules (www -> apex)
 │   └── _headers        # Cloudflare cache-control rules
 ├── wrangler.jsonc      # Cloudflare Workers deploy config
 └── README.md           # Basic project documentation
@@ -41,6 +40,9 @@ This is a static website project. No build tools or test runners are configured.
 - `npx wrangler deploy` - deploys `public/` to the `laundry-web-mom` Worker
 - Hosted on Cloudflare Workers (Static Assets), domain `26hillsidelaundry.com.my`
 - Registrar is Shinjiru; DNS is Cloudflare
+
+**Note:** `_redirects` matches paths only, not hostnames. The www -> apex
+redirect is a zone-level Redirect Rule in Cloudflare, not a file in this repo.
 
 **Dependencies:**
 - Font Awesome (CDN) - for icons
