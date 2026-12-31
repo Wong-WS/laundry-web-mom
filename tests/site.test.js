@@ -27,10 +27,11 @@ test('payment comes before prices', () => {
   assert.match(beforePrices, /How to pay[\s\S]*pocket of a pair of shorts or trousers/);
 });
 
-test('form is safe without JavaScript', () => {
+test('form is safe when JavaScript is off or fails', () => {
   const html = readPage('hotel-guests.html');
   assert.match(html, /<button[^>]*type="submit"[^>]*\sdisabled/);
-  assert.match(html, /<noscript>[\s\S]*?https:\/\/wa\.me\/60164759137[\s\S]*?<\/noscript>/);
+  // Visible by default; hotel-guests.js hides it once the form works.
+  assert.match(html, /<p class="note" id="formFallback">[\s\S]*?https:\/\/wa\.me\/60164759137[\s\S]*?<\/p>/);
 });
 
 test('hotel page can be found', () => {

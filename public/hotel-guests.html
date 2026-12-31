@@ -148,12 +148,11 @@
         <div class="container booking">
           <h2>Schedule your pickup</h2>
           <p class="lead">We'll confirm with you on WhatsApp.</p>
-          <noscript>
-            <p class="note">
-              This form needs JavaScript. You can
-              <a href="https://wa.me/60164759137">message us on WhatsApp</a> instead.
-            </p>
-          </noscript>
+          <!-- Shown until js/hotel-guests.js has set up the form -->
+          <p class="note" id="formFallback">
+            Form not working?
+            <a href="https://wa.me/60164759137">Message us on WhatsApp</a>.
+          </p>
 
           <form id="bookForm" novalidate>
             <fieldset>

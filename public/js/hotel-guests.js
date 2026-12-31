@@ -82,10 +82,15 @@ document.addEventListener('DOMContentLoaded', () => {
     // The page may have been open for hours, so check the time again before sending.
     function pickupHasPassed() {
         if (pickup().getTime() > now().getTime()) return false;
+        const speedBefore = fields.speed.value;
         updateDays();
         updateTimes();
         update();
-        showError(fields.time, 'That pickup time has passed. Please choose another.');
+        let message = 'That pickup time has passed. Please choose another.';
+        if (fields.speed.value !== speedBefore) {
+            message += ` ${B.SPEEDS[speedBefore].label} can't be done that late, so we've selected Next day.`;
+        }
+        showError(fields.time, message);
         fields.time.focus();
         return true;
     }
@@ -164,4 +169,5 @@ document.addEventListener('DOMContentLoaded', () => {
     updateTimes();
     update();
     document.getElementById('submitBtn').disabled = false;
+    document.getElementById('formFallback').hidden = true;
 });
