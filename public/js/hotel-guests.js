@@ -50,7 +50,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('hangersField').hidden = fields.service.value !== 'iron';
         const cash = fields.payment.value === 'Cash';
         document.getElementById('cashFields').hidden = !cash;
-        fields.pocket.required = cash;
+        document.getElementById('cashStep').hidden = !cash;
     }
 
     // Times refresh only when the day changes or the chosen time has passed.
@@ -136,7 +136,6 @@ document.addEventListener('DOMContentLoaded', () => {
             hangers: fields.hangers.checked,
             pickup: pickup(),
             payment: fields.payment.value,
-            pocket: text('pocket'),
             notes: text('notes')
         });
         const url = B.whatsappUrl(message);

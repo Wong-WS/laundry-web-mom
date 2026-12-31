@@ -65,8 +65,8 @@ so you see the exact weight; 4) clean laundry comes back to your hotel.
 
 **How to pay**, a box right after How it works and before prices, so guests know
 early: cashless (TnG, Grab, Wise, DuitNow including Alipay), or cash left in a
-shorts or trouser pocket, with change returned to the same pocket. It says the
-form shows cash guests what to do. Payment isn't repeated under prices.
+shorts or trouser pocket, with a photo sent on WhatsApp and change returned to
+the same pocket. Payment isn't repeated under prices.
 
 **Prices** (2kg minimum, as every hotel order uses pickup and delivery)
 
@@ -89,13 +89,13 @@ Georgetown. Hangers for ironed clothes: optional, RM1 each.
 - Pickup date and time, then speed. Below it: "Back at your hotel before 2pm,
   Mon 4 Jan" (pickup time plus the service hours)
 - Payment method
-- If cash: which shorts or trousers the money is in
 - Notes (optional)
 
 **Cash explanation, shown when cash is picked:** put your cash in the pocket
-of a pair of shorts or trousers and tell us which one, e.g. "blue denim
-shorts". We'll put your change back in the same pocket. A full hotel laundry
-bag is usually 4-5kg.
+of a pair of shorts or trousers, take a photo of that pair with the money in the
+pocket, and send it on WhatsApp. We'll put your change back in the same pocket.
+A full hotel laundry bag is usually 4-5kg. Guests aren't asked to describe the
+clothes. The next-steps panel repeats the photo step for cash guests.
 
 ## Pickup rules (Penang time, whatever the phone's time zone)
 
@@ -123,7 +123,7 @@ Sent to 60164759137 via `wa.me`, all values URL-encoded:
     Service: Wash & Fold, next day (RM7.50/kg)
     Pickup: Mon 4 Jan, 10am
     Delivery: RM10 each way
-    Payment: Cash, in the blue denim shorts
+    Payment: Cash. I'll send a photo of the shorts or trousers with the money in the pocket.
     I'll send a photo once the bag is at reception.
 
 The Ref is random and marks chats that came from the form. After pressing

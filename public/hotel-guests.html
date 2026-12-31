@@ -86,8 +86,8 @@
               <p>
                 <strong>Cash</strong>
                 Leave it in the pocket of a pair of shorts or trousers in your
-                bag. We put your change back in the same pocket. Choose cash in
-                the form and we'll show you what to do.
+                bag and send us a photo of it. We put your change back in the
+                same pocket.
               </p>
             </div>
           </div>
@@ -228,17 +228,12 @@
                   <option value="Cash">Cash</option>
                 </select>
               </div>
-              <div id="cashFields" hidden>
-                <div class="note">
-                  <strong>Paying cash</strong><br />
-                  Put your cash in the pocket of a pair of shorts or trousers and
-                  tell us which one. We'll put your change back in the same
-                  pocket. A full hotel laundry bag is usually 4-5kg.
-                </div>
-                <div class="form-group">
-                  <label for="pocket">Which shorts or trousers is the cash in?</label>
-                  <input id="pocket" name="pocket" maxlength="80" autocomplete="off" placeholder="e.g. blue denim shorts" data-error="Tell us which shorts or trousers" />
-                </div>
+              <div class="note" id="cashFields" aria-live="polite" hidden>
+                <strong>Paying cash</strong><br />
+                Put your cash in the pocket of a pair of shorts or trousers. Take
+                a photo of that pair with the money in the pocket, then send it to
+                us on WhatsApp. We'll put your change back in the same pocket. A
+                full hotel laundry bag is usually 4-5kg.
               </div>
               <div class="form-group">
                 <label for="notes">Anything else? <span class="optional">(optional)</span></label>
@@ -260,8 +255,12 @@
             <h3>What to do next</h3>
             <ol>
               <li>Press send, then wait for us to confirm.</li>
+              <li id="cashStep" hidden>
+                Put your cash in a shorts or trouser pocket, take a photo of that
+                pair with the money in it, and send it in the chat.
+              </li>
               <li>Leave your bag at reception or concierge.</li>
-              <li>Take a photo of it there and send it in the chat.</li>
+              <li>Take a photo of your bag there and send it in the chat.</li>
             </ol>
             <button class="btn btn-secondary" type="button" id="changeBtn">Change my details</button>
           </div>

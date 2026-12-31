@@ -27,6 +27,14 @@ test('payment comes before prices', () => {
   assert.match(beforePrices, /How to pay[\s\S]*pocket of a pair of shorts or trousers/);
 });
 
+test('cash guests are told to send a photo, not asked to describe the clothes', () => {
+  const html = readPage('hotel-guests.html');
+  assert.doesNotMatch(html, /id="pocket"|Which shorts or trousers/);
+  const cashNote = html.match(/id="cashFields"[\s\S]*?<\/div>/)[0];
+  assert.match(cashNote, /take\s+a\s+photo/i);
+  assert.match(html, /<li id="cashStep" hidden>[\s\S]*?photo[\s\S]*?<\/li>/);
+});
+
 test('form is safe when JavaScript is off or fails', () => {
   const html = readPage('hotel-guests.html');
   assert.match(html, /<button[^>]*type="submit"[^>]*\sdisabled/);

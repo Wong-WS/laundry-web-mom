@@ -38,15 +38,15 @@ test('prices', () => {
 });
 const base = { ref: 'H-4821', name: 'Anna', room: '1208', hotel: 'Example Hotel', area: 'georgetown',
   service: 'fold', speed: 'next', hangers: true, pickup: at(2027, 1, 4, 10), payment: 'Cash',
-  pocket: 'blue denim shorts', notes: '' };
+  notes: '' };
 test('cash message; hangers ignored for Wash & Fold', () => {
   assert.equal(B.buildMessage(base), [
     "Hi! I'd like a laundry pickup. (Ref H-4821)", 'Name: Anna, Room 1208',
     'Hotel: Example Hotel, Georgetown', 'Service: Wash & Fold, next day (RM7.50/kg)',
-    'Pickup: Mon 4 Jan, 10am', 'Delivery: RM10 each way', 'Payment: Cash, in the blue denim shorts',
+    'Pickup: Mon 4 Jan, 10am', 'Delivery: RM10 each way', "Payment: Cash. I'll send a photo of the shorts or trousers with the money in the pocket.",
     "I'll send a photo once the bag is at reception."].join('\n'));
 });
-test('ironing message has hangers and notes, and no pocket unless cash', () => {
+test('ironing message has hangers and notes, and no cash photo line', () => {
   const m = B.buildMessage({ ...base, area: 'north', service: 'iron', payment: 'Wise', notes: 'Call first' });
   assert.match(m, /^Hotel: Example Hotel, Batu Ferringhi to Gurney$/m);
   assert.match(m, /^Hangers: Yes please \(RM1 each\)$/m);
@@ -63,9 +63,4 @@ test('special characters survive the link', () => {
 test('ref range', () => {
   assert.equal(B.makeRef(() => 0), 'H-1000');
   assert.equal(B.makeRef(() => 0.99999), 'H-9999');
-});
-test('pocket reads naturally when the guest types "my" or "the"', () => {
-  for (const pocket of ['my blue shorts', 'The blue shorts', 'blue shorts']) {
-    assert.match(B.buildMessage({ ...base, pocket }), /^Payment: Cash, in the blue shorts$/m);
-  }
 });
