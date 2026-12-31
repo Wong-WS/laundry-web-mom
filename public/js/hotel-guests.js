@@ -1,0 +1,150 @@
+// Hotel guest booking form. Rules and message text are in booking.js.
+document.addEventListener('DOMContentLoaded', () => {
+    const B = window.HotelBooking;
+    const HOUR = 60 * 60 * 1000;
+    const form = document.getElementById('bookForm');
+    const fields = form.elements;
+    const done = document.getElementById('done');
+    const ref = B.makeRef();
+
+    const now = () => B.penangNow(Date.now());
+    const text = name => fields[name].value.trim();
+    const pickup = () => new Date(Number(fields.day.value) + Number(fields.time.value) * HOUR);
+
+    function fillSelect(select, options) {
+        const previous = select.value;
+        select.replaceChildren(...options.map(([value, label]) => new Option(label, value)));
+        if (options.some(([value]) => String(value) === previous)) select.value = previous;
+    }
+
+    function dayLabel(day) {
+        const daysAway = Math.ceil((day.getTime() - now().getTime()) / (24 * HOUR));
+        const prefix = ['Today, ', 'Tomorrow, '][daysAway] || '';
+        return prefix + B.formatDay(day);
+    }
+
+    function updateDays() {
+        fillSelect(fields.day, B.pickupDays(now()).map(day => [day.getTime(), dayLabel(day)]));
+    }
+
+    function updateTimes() {
+        const day = new Date(Number(fields.day.value));
+        fillSelect(fields.time, B.pickupHours(day, now()).map(hour => [hour, B.formatHour(hour)]));
+    }
+
+    function updateSpeeds() {
+        const hour = Number(fields.time.value);
+        for (const input of fields.speed) {
+            const available = B.isAvailable(input.value, hour);
+            input.disabled = !available;
+            input.parentElement.querySelector('small').textContent = available
+                ? `${B.SPEEDS[input.value].hours} hours, ${B.priceText(input.value, fields.service.value)}`
+                : `Needs pickup by ${B.formatHour(B.cutoffHour(input.value))} on this day`;
+            if (!available && input.checked) fields.speed.value = 'next';
+        }
+        document.getElementById('returnTime').textContent = B.returnText(pickup(), fields.speed.value);
+    }
+
+    function updateOptionalFields() {
+        document.getElementById('hangersField').hidden = fields.service.value !== 'iron';
+        const cash = fields.payment.value === 'Cash';
+        document.getElementById('cashFields').hidden = !cash;
+        fields.pocket.required = cash;
+    }
+
+    // Times refresh only when the day changes or the chosen time has passed.
+    // Refreshing on every change could quietly move the guest's pickup.
+    function update() {
+        updateSpeeds();
+        updateOptionalFields();
+    }
+
+    function clearError(field) {
+        document.getElementById(`${field.id}-error`)?.remove();
+        field.removeAttribute('aria-invalid');
+        field.removeAttribute('aria-describedby');
+    }
+
+    function showError(field, message) {
+        clearError(field);
+        const error = document.createElement('p');
+        error.className = 'field-error';
+        error.id = `${field.id}-error`;
+        error.textContent = message;
+        field.after(error);
+        field.setAttribute('aria-invalid', 'true');
+        field.setAttribute('aria-describedby', error.id);
+    }
+
+    const emptyRequired = () => [...fields].filter(field => field.required && !field.value.trim());
+
+    // The page may have been open for hours, so check the time again before sending.
+    function pickupHasPassed() {
+        if (pickup().getTime() > now().getTime()) return false;
+        updateDays();
+        updateTimes();
+        update();
+        showError(fields.time, 'That pickup time has passed. Please choose another.');
+        fields.time.focus();
+        return true;
+    }
+
+    form.addEventListener('input', event => {
+        if (event.target.id) clearError(event.target);
+    });
+    form.addEventListener('change', event => {
+        if (event.target === fields.day) {
+            clearError(fields.time);
+            updateTimes();
+        }
+        update();
+    });
+
+    form.addEventListener('submit', event => {
+        event.preventDefault();
+        update(); // browsers can restore answers without a change event
+        const missing = emptyRequired();
+        missing.forEach(field => showError(field, field.dataset.error));
+        if (missing.length) {
+            missing[0].focus();
+            return;
+        }
+        if (pickupHasPassed()) return;
+
+        const message = B.buildMessage({
+            ref,
+            name: text('name'),
+            room: text('room'),
+            hotel: text('hotel'),
+            area: fields.area.value,
+            service: fields.service.value,
+            speed: fields.speed.value,
+            hangers: fields.hangers.checked,
+            pickup: pickup(),
+            payment: fields.payment.value,
+            pocket: text('pocket'),
+            notes: text('notes')
+        });
+        const url = B.whatsappUrl(message);
+        document.getElementById('message').textContent = message;
+        document.getElementById('waLink').href = url;
+        window.open(url, '_blank');
+
+        form.hidden = true;
+        done.hidden = false;
+        done.scrollIntoView();
+        document.getElementById('doneTitle').focus({ preventScroll: true });
+    });
+
+    document.getElementById('changeBtn').addEventListener('click', () => {
+        done.hidden = true;
+        form.hidden = false;
+        form.scrollIntoView();
+        fields.name.focus({ preventScroll: true });
+    });
+
+    updateDays();
+    updateTimes();
+    update();
+    document.getElementById('submitBtn').disabled = false;
+});

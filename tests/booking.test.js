@@ -64,3 +64,8 @@ test('ref range', () => {
   assert.equal(B.makeRef(() => 0), 'H-1000');
   assert.equal(B.makeRef(() => 0.99999), 'H-9999');
 });
+test('pocket reads naturally when the guest types "my" or "the"', () => {
+  for (const pocket of ['my blue shorts', 'The blue shorts', 'blue shorts']) {
+    assert.match(B.buildMessage({ ...base, pocket }), /^Payment: Cash, in the blue shorts$/m);
+  }
+});

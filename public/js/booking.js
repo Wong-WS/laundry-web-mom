@@ -80,7 +80,7 @@
         if (b.service === 'iron' && b.hangers) lines.push('Hangers: Yes please (RM1 each)');
         lines.push(`Pickup: ${formatDay(b.pickup)}, ${formatHour(b.pickup.getUTCHours())}`);
         lines.push(`Delivery: ${area.fee} each way`);
-        lines.push(b.payment === 'Cash' ? `Payment: Cash, in the ${b.pocket}` : `Payment: ${b.payment}`);
+        lines.push(b.payment === 'Cash' ? `Payment: Cash, in the ${b.pocket.replace(/^(the|my)\s+/i, '')}` : `Payment: ${b.payment}`);
         if (b.notes) lines.push(`Notes: ${b.notes}`);
         lines.push("I'll send a photo once the bag is at reception.");
         return lines.join('\n');
