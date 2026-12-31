@@ -19,10 +19,10 @@ test('hours run 8am-7pm, Saturday too, and drop past times', () => {
 });
 test('cut-offs', () => {
   assert.equal(B.cutoffHour('express'), 15);
-  assert.equal(B.cutoffHour('same'), 11);
+  assert.equal(B.cutoffHour('same'), 12);
   assert.equal(B.cutoffHour('next'), null);
   assert.ok(B.isAvailable('express', 15) && !B.isAvailable('express', 16));
-  assert.ok(B.isAvailable('same', 11) && !B.isAvailable('same', 12));
+  assert.ok(B.isAvailable('same', 12) && !B.isAvailable('same', 13));
   assert.ok(B.isAvailable('next', 19) && B.isAvailable('two', 19));
 });
 test('return time, with Sunday moving to Monday', () => {
@@ -30,6 +30,15 @@ test('return time, with Sunday moving to Monday', () => {
   const monday = "We don't deliver on Sundays, so this comes back on Mon 4 Jan.";
   assert.equal(B.returnText(at(2027, 1, 2, 10), 'next'), monday);
   assert.equal(B.returnText(at(2027, 1, 1, 10), 'two'), monday);
+});
+test('same day is always before 12pm and back by 8pm', () => {
+  for (const hour of [8, 12]) {
+    assert.equal(B.returnText(at(2027, 1, 2, hour), 'same'),
+      'Leave your bag at reception before 12pm. Back at your hotel by 8pm, Sat 2 Jan.');
+  }
+  const m = B.buildMessage({ ...base, speed: 'same' });
+  assert.match(m, /^- Same day: leave your bag at reception before 12pm\. It comes back by 8pm\.$/m);
+  assert.doesNotMatch(B.buildMessage(base), /Same day:/);
 });
 test('prices', () => {
   const all = s => ['express', 'same', 'next', 'two'].map(k => B.priceText(k, s));

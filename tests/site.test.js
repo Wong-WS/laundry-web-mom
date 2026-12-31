@@ -22,6 +22,10 @@ test('hotel page facts', () => {
   }
 });
 
+test('hotel page explains the same day times', () => {
+  assert.match(readPage('hotel-guests.html'), /Same day<small>Leave it before 12pm, back by 8pm<\/small>/);
+});
+
 test('payment comes before prices', () => {
   const beforePrices = readPage('hotel-guests.html').split('<table')[0];
   assert.match(beforePrices, /How to pay[\s\S]*pocket of a pair of shorts or trousers/);

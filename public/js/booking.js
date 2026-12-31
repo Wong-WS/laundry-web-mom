@@ -14,10 +14,10 @@
     const WHATSAPP_NUMBER = '60164759137';
 
     const SPEEDS = {
-        express: { label: 'Express', hours: 4, fold: 'RM15/kg', iron: 'from RM10/item' },
-        same: { label: 'Same day', hours: 8, fold: 'RM10/kg', iron: 'from RM8/item' },
-        next: { label: 'Next day', hours: 24, fold: 'RM7.50/kg', iron: 'from RM6/item' },
-        two: { label: '2 days', hours: 48, fold: 'RM5/kg', iron: 'from RM4/item' }
+        express: { label: 'Express', hours: 4, time: '4 hours', cutoff: 15, fold: 'RM15/kg', iron: 'from RM10/item' },
+        same: { label: 'Same day', hours: 8, time: 'Leave it before 12pm, back by 8pm', cutoff: 12, fold: 'RM10/kg', iron: 'from RM8/item' },
+        next: { label: 'Next day', hours: 24, time: '24 hours', cutoff: null, fold: 'RM7.50/kg', iron: 'from RM6/item' },
+        two: { label: '2 days', hours: 48, time: '48 hours', cutoff: null, fold: 'RM5/kg', iron: 'from RM4/item' }
     };
     const SERVICES = { fold: 'Wash & Fold', iron: 'Wash & Ironing' };
     const AREAS = {
@@ -47,7 +47,8 @@
         return days;
     }
 
-    const cutoffHour = speedId => (SPEEDS[speedId].hours < 24 ? CLOSE - SPEEDS[speedId].hours : null);
+    // Latest pickup hour for a speed, or null if any pickup time works.
+    const cutoffHour = speedId => SPEEDS[speedId].cutoff;
 
     function isAvailable(speedId, hour) {
         const cutoff = cutoffHour(speedId);
@@ -59,6 +60,10 @@
     const formatHour = h => `${h % 12 || 12}${h < 12 ? 'am' : 'pm'}`;
 
     function returnText(pickup, speedId) {
+        // Same day has fixed times, whatever the pickup hour.
+        if (speedId === 'same') {
+            return `Leave your bag at reception before 12pm. Back at your hotel by 8pm, ${formatDay(pickup)}.`;
+        }
         const due = new Date(pickup.getTime() + SPEEDS[speedId].hours * HOUR);
         if (due.getUTCDay() === SUNDAY) {
             const monday = new Date(due.getTime() + DAY);
@@ -85,6 +90,9 @@
         if (b.notes) lines.push(`Notes: ${b.notes}`);
         lines.push('', 'Note to guest:');
         lines.push('- When you drop off your bag, take a photo of it and send it here.');
+        if (b.speed === 'same') {
+            lines.push('- Same day: leave your bag at reception before 12pm. It comes back by 8pm.');
+        }
         if (b.payment === 'Cash') {
             lines.push('- Paying cash: put the money in a shorts or trouser pocket, take a photo of it and send it here. Your change comes back in the same pocket.');
         }

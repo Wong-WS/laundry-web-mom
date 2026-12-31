@@ -73,7 +73,7 @@ the same pocket. Payment isn't repeated under prices.
 | Speed | Wash & Fold | Wash & Ironing |
 |---|---|---|
 | Express, 4 hours | RM15/kg | from RM10/item |
-| Same day, 8 hours | RM10/kg | from RM8/item |
+| Same day, leave it before 12pm, back by 8pm | RM10/kg | from RM8/item |
 | Next day, 24 hours | RM7.50/kg | from RM6/item |
 | 2 days, 48 hours | RM5/kg | from RM4/item |
 
@@ -103,11 +103,13 @@ clothes. The next-steps panel repeats the photo step for cash guests.
 
 | | Pickup hours | Express pickup by | Same day pickup by |
 |---|---|---|---|
-| Mon-Sat | 8am-7pm | 3pm | 11am |
+| Mon-Sat | 8am-7pm | 3pm | 12pm |
 | Sunday | none | - | - |
 
 - Hours confirmed by the owner on 2026-12-31; they replace the Saturday 5pm
   finish on her older price list.
+- Same day: guests leave the bag at reception before 12pm and it's back by 8pm
+  (owner, 2026-12-31). The form, price table and WhatsApp note all say so.
 - The shop opens Sunday 8am-12pm, but there is no Sunday pickup or delivery.
   The page says so.
 - Past times can't be chosen. Speeds that can't be met are disabled with the

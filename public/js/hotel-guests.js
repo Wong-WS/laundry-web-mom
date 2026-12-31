@@ -39,7 +39,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const available = B.isAvailable(input.value, hour);
             input.disabled = !available;
             input.parentElement.querySelector('small').textContent = available
-                ? `${B.SPEEDS[input.value].hours} hours, ${B.priceText(input.value, fields.service.value)}`
+                ? `${B.SPEEDS[input.value].time}, ${B.priceText(input.value, fields.service.value)}`
                 : `Needs pickup by ${B.formatHour(B.cutoffHour(input.value))} on this day`;
             if (!available && input.checked) fields.speed.value = 'next';
         }
