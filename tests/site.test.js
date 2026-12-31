@@ -41,6 +41,11 @@ test('after booking, guests are told to message the owner about changes', () => 
   assert.doesNotMatch(done, /<button/);
 });
 
+test('Wash & Fold guests are told to ask the owner about ironing some items', () => {
+  const note = readPage('hotel-guests.html').match(/<p[^>]*id="someIroning"[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? '';
+  assert.equal(plain(note), 'Only want some clothes ironed? Choose Wash & Fold, then tell the owner which ones in the WhatsApp chat. Ironing is priced per item.');
+});
+
 test('form is safe when JavaScript is off or fails', () => {
   const html = readPage('hotel-guests.html');
   assert.match(html, /<button[^>]*type="submit"[^>]*\sdisabled/);

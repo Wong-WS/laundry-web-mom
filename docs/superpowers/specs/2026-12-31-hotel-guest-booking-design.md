@@ -84,6 +84,8 @@ Georgetown. Hangers for ironed clothes: optional, RM1 each.
 - Name; hotel name; room number
 - Area: Batu Ferringhi to Gurney, or Georgetown
 - Service: Wash & Fold (preselected) or Wash & Ironing
+- If Wash & Fold: a note says guests who want only some clothes ironed should
+  tell the owner which ones in the chat. The form doesn't ask for items
 - If Wash & Ironing: return on hangers, RM1 each (optional checkbox). Adds
   "Hangers: Yes please (RM1 each)" to the message
 - Pickup date and time, then speed. Below it: "Back at your hotel before 2pm,

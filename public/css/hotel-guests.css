@@ -309,6 +309,11 @@ button:focus-visible {
     display: block;
 }
 
+.service-note {
+    margin-bottom: 22px;
+    color: #555;
+}
+
 .return-time {
     color: var(--primary-dark);
 }

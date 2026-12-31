@@ -47,7 +47,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function updateOptionalFields() {
-        document.getElementById('hangersField').hidden = fields.service.value !== 'iron';
+        const ironing = fields.service.value === 'iron';
+        document.getElementById('hangersField').hidden = !ironing;
+        document.getElementById('someIroning').hidden = ironing;
         const cash = fields.payment.value === 'Cash';
         document.getElementById('cashFields').hidden = !cash;
         document.getElementById('cashStep').hidden = !cash;
