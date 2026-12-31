@@ -48,7 +48,11 @@ test('message has one detail per line; hangers ignored for Wash & Fold', () => {
     'Service: Wash & Fold, next day (RM7.50/kg)',
     'Pickup: Mon 4 Jan, 10am',
     'Delivery: RM10 each way (Georgetown)',
-    'Payment: Cash'].join('\n'));
+    'Payment: Cash',
+    '',
+    'Note to guest:',
+    '- When you drop off your bag, take a photo of it and send it here.',
+    '- Paying cash: put the money in a shorts or trouser pocket, take a photo of it and send it here. Your change comes back in the same pocket.'].join('\n'));
 });
 test('ironing message adds hangers, and notes come last', () => {
   assert.equal(B.buildMessage({ ...base, area: 'north', service: 'iron', payment: 'Wise', notes: 'Call first' }), [
@@ -61,7 +65,10 @@ test('ironing message adds hangers, and notes come last', () => {
     'Pickup: Mon 4 Jan, 10am',
     'Delivery: RM5 each way (Batu Ferringhi to Gurney)',
     'Payment: Wise',
-    'Notes: Call first'].join('\n'));
+    'Notes: Call first',
+    '',
+    'Note to guest:',
+    '- When you drop off your bag, take a photo of it and send it here.'].join('\n'));
 });
 test('special characters survive the link', () => {
   const m = B.buildMessage({ ...base, name: 'A&B #1 😀', notes: 'line one\nline two' });

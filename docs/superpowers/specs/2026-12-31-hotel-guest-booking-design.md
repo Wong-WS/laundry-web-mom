@@ -126,7 +126,11 @@ Sent to 60164759137 via `wa.me`, all values URL-encoded:
     Delivery: RM10 each way (Georgetown)
     Payment: Cash
 
-Photo reminders are on the page, not in the message.
+    Note to guest:
+    - When you drop off your bag, take a photo of it and send it here.
+    - Paying cash: put the money in a shorts or trouser pocket, take a photo of it and send it here. Your change comes back in the same pocket.
+
+The last line is only for cash.
 
 The Ref is random and marks chats that came from the form. After pressing
 Schedule Pickup, the page shows: press send in WhatsApp, leave the bag, send

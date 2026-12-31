@@ -83,6 +83,11 @@
         lines.push(`Delivery: ${area.fee} each way (${area.label})`);
         lines.push(`Payment: ${b.payment}`);
         if (b.notes) lines.push(`Notes: ${b.notes}`);
+        lines.push('', 'Note to guest:');
+        lines.push('- When you drop off your bag, take a photo of it and send it here.');
+        if (b.payment === 'Cash') {
+            lines.push('- Paying cash: put the money in a shorts or trouser pocket, take a photo of it and send it here. Your change comes back in the same pocket.');
+        }
         return lines.join('\n');
     }
 
