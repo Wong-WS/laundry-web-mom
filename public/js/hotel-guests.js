@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const fields = form.elements;
     const done = document.getElementById('done');
     const ref = B.makeRef();
+    const track = window.createTracker(window);
 
     const now = () => B.penangNow(Date.now());
     const text = name => fields[name].value.trim();
@@ -89,8 +90,15 @@ document.addEventListener('DOMContentLoaded', () => {
         return true;
     }
 
+    function trackProgress() {
+        track('hotel_form_start');
+        if (!emptyRequired().length) track('hotel_form_complete');
+    }
+
     form.addEventListener('input', event => {
         if (event.target.id) clearError(event.target);
+        updateOptionalFields();
+        trackProgress();
     });
     form.addEventListener('change', event => {
         if (event.target === fields.day) {
@@ -98,6 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
             updateTimes();
         }
         update();
+        trackProgress();
     });
 
     form.addEventListener('submit', event => {
@@ -126,6 +135,8 @@ document.addEventListener('DOMContentLoaded', () => {
             notes: text('notes')
         });
         const url = B.whatsappUrl(message);
+        trackProgress();
+        track('hotel_form_whatsapp');
         document.getElementById('message').textContent = message;
         document.getElementById('waLink').href = url;
         window.open(url, '_blank');
@@ -142,6 +153,12 @@ document.addEventListener('DOMContentLoaded', () => {
         form.scrollIntoView();
         fields.name.focus({ preventScroll: true });
     });
+
+    new IntersectionObserver((entries, observer) => {
+        if (!entries.some(entry => entry.isIntersecting)) return;
+        track('hotel_form_view');
+        observer.disconnect();
+    }).observe(form);
 
     updateDays();
     updateTimes();
