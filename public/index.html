@@ -10,6 +10,8 @@
 
       gtag('config', 'G-K3F2ZE9MFP');
     </script>
+    <!-- Umami analytics -->
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="8df3053d-bfba-4aeb-8356-d809b6f1722e"></script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
@@ -614,6 +616,7 @@
                 <h3>Phone</h3>
                 <p>
                   <a href="tel:+60164759137" class="phone-link"
+                    data-umami-event="contact_call" data-umami-event-label="Phone Link"
                     onclick="gtag('event', 'contact_call', {'event_category': 'contact', 'event_label': 'Phone Link'})"
                     >+60 16-475 9137</a
                   >
@@ -632,6 +635,7 @@
             </div>
             <div class="contact-buttons">
               <a href="tel:+60164759137" class="btn btn-primary"
+                data-umami-event="contact_call" data-umami-event-label="Call Button"
                 onclick="gtag('event', 'contact_call', {'event_category': 'contact', 'event_label': 'Call Button'})">
                 <i class="fas fa-phone-alt"></i> Call Us
               </a>
@@ -639,6 +643,7 @@
                 href="https://wa.me/60164759137"
                 target="_blank"
                 class="btn btn-whatsapp"
+                data-umami-event="contact_whatsapp" data-umami-event-label="WhatsApp Button"
                 onclick="gtag('event', 'contact_whatsapp', {'event_category': 'contact', 'event_label': 'WhatsApp Button'})"
               >
                 <i class="fab fa-whatsapp"></i> WhatsApp Us
@@ -692,6 +697,7 @@
         <div class="footer-bottom">
           <div class="social-links">
             <a href="https://wa.me/60164759137" target="_blank"
+              data-umami-event="contact_whatsapp" data-umami-event-label="WhatsApp Footer"
               onclick="gtag('event', 'contact_whatsapp', {'event_category': 'contact', 'event_label': 'WhatsApp Footer'})"
               ><i class="fab fa-whatsapp"></i
             ></a>
