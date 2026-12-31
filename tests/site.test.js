@@ -44,3 +44,57 @@ test('hotel page has Umami but no Google Analytics', () => {
   assert.ok(html.includes('https://cloud.umami.is/script.js'));
   assert.doesNotMatch(html, /gtag|googletagmanager/);
 });
+
+const home = read('index.html');
+const jsonLd = [...home.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => m[1]);
+const plain = html => html.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+
+test('no old prices or rating', () => {
+  for (const old of ['RM5+', 'RM6+', 'per order', 'additional RM10', '24-48', 'aggregateRating']) {
+    assert.ok(!home.includes(old), old);
+  }
+  assert.doesNotMatch(home, /additional\s+RM10|for regular clients/);
+});
+
+test('structured data is valid', () => {
+  assert.equal(jsonLd.length, 2);
+  jsonLd.forEach(block => assert.doesNotThrow(() => JSON.parse(block)));
+});
+
+test('FAQ matches its structured data', () => {
+  const section = home.slice(home.indexOf('class="faq-accordion"'), home.indexOf('id="contact"'));
+  const questions = [...section.matchAll(/<h3>([\s\S]*?)<\/h3>/g)].map(m => plain(m[1]));
+  const answers = [...section.matchAll(/class="faq-answer">([\s\S]*?)<\/div>/g)].map(m => plain(m[1]));
+  const data = JSON.parse(jsonLd[1]).mainEntity;
+  assert.equal(questions.length, 4);
+  assert.deepEqual(questions, data.map(q => q.name));
+  assert.deepEqual(answers, data.map(q => q.acceptedAnswer.text));
+});
+
+test('homepage prices match booking.js', () => {
+  const pricing = home.slice(home.indexOf('id="pricing"'), home.indexOf('class="testimonials"'));
+  const lists = [...pricing.matchAll(/<ul class="speeds">([\s\S]*?)<\/ul>/g)]
+    .map(m => [...m[1].matchAll(/<strong>(.*?)<\/strong>/g)].map(x => x[1]));
+  const slowestFirst = [...SPEED_IDS].reverse();
+  assert.deepEqual(lists, [
+    slowestFirst.map(id => B.priceText(id, 'fold')),
+    slowestFirst.map(id => B.priceText(id, 'iron').replace('/item', ''))
+  ]);
+  for (const fact of ['1kg minimum walk-in', '2kg minimum with pickup', 'RM5 each way', 'RM10 each way']) {
+    assert.ok(pricing.includes(fact), fact);
+  }
+});
+
+test('hotel links are tracked in Umami only', () => {
+  const links = home.match(/<a\b[^>]*href="\/hotel-guests"[^>]*>/g) ?? [];
+  assert.deepEqual(links.map(a => a.match(/data-umami-event-label="(.*?)"/)?.[1]), ['Nav', 'Hero Bar', 'Card']);
+  for (const link of links) {
+    assert.match(link, /data-umami-event="hotel_guest_click"/);
+    assert.doesNotMatch(link, /gtag/);
+  }
+});
+
+test('existing Google Analytics is unchanged', () => {
+  assert.ok(home.includes("gtag('config', 'G-K3F2ZE9MFP')"));
+  assert.equal(home.match(/onclick="gtag\('event', 'contact_(call|whatsapp)'/g).length, 4);
+});

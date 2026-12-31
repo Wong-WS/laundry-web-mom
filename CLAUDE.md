@@ -4,22 +4,28 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-This is a static website for "26 Hillside Laundry", a pickup/delivery laundry service targeting families, salons, Airbnb hosts, small hotels/hostels and homestay owners. The project is a single-page application built with vanilla HTML, CSS, and JavaScript.
+This is a static website for "26 Hillside Laundry", a pickup/delivery laundry service targeting families, salons, Airbnb hosts, small hotels/hostels and homestay owners. The site is a homepage and a hotel guest booking page, built with vanilla HTML, CSS, and JavaScript.
 
 ## Project Structure
 
 ```
 /
 ├── public/             # Served directory - everything here is public
-│   ├── index.html      # Main HTML file - single page website
+│   ├── index.html      # Homepage
+│   ├── hotel-guests.html # Hotel guest info and booking form (/hotel-guests)
 │   ├── css/
-│   │   └── styles.css  # Main CSS file with responsive design
+│   │   ├── styles.css  # Shared styles and homepage
+│   │   └── hotel-guests.css # Hotel guest page only
 │   ├── js/
-│   │   └── script.js   # JavaScript for mobile navigation and testimonial slider
+│   │   ├── script.js   # Homepage: mobile navigation, testimonials, FAQ
+│   │   ├── booking.js  # Prices, pickup rules, WhatsApp message (no page code)
+│   │   ├── hotel-guests.js # Booking form behaviour
+│   │   └── track.js    # Umami events for the form (names only, never answers)
 │   ├── images/         # Image assets (SVG logos, hero image, favicon)
 │   ├── robots.txt      # SEO robots file
 │   ├── sitemap.xml     # SEO sitemap
 │   └── _headers        # Cloudflare cache-control rules
+├── tests/              # Node tests, not deployed
 ├── wrangler.jsonc      # Cloudflare Workers deploy config
 └── README.md           # Basic project documentation
 ```
@@ -30,7 +36,9 @@ directory and publish the repository history.
 
 ## Development Commands
 
-This is a static website project. No build tools or test runners are configured.
+This is a static website project. No build tools or dependencies.
+
+**Tests:** `node --test tests/*.test.js` (Node's built-in runner)
 
 **Running the project:**
 - Open `public/index.html` directly in a web browser
@@ -90,6 +98,15 @@ redirect is a zone-level Redirect Rule in Cloudflare, not a file in this repo.
 - **Add new JavaScript features**: Follow existing patterns in script.js with DOM ready event listeners
 - **Update contact information**: Modify structured data in HTML head and contact section
 - **Image optimization**: All images are SVG format for scalability
+
+## Prices and booking rules
+
+- Prices live in `SPEEDS` in `booking.js` and are repeated in the tables on both
+  pages; the FAQ is repeated in its JSON-LD block. The tests fail if they differ.
+- Minimum 1kg walk-in, 2kg with pickup and delivery. No Sunday pickup.
+- CSS and JS are cached for 7 days. When one changes, update its `?v=` in both
+  HTML files.
+- Hotel page tracking is Umami only; it has no GA4.
 
 ## Development Notes
 

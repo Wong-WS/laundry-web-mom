@@ -16,7 +16,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Best laundry near me in Penang | 26 Hillside Laundry offers pickup & delivery wash and fold services in Tanjung Bungah, Tanjung Tokong, Georgetown. Starting from RM5+ per kg with free pickup for business clients."
+      content="Best laundry near me in Penang | 26 Hillside Laundry offers pickup & delivery wash and fold services in Tanjung Bungah, Tanjung Tokong, Georgetown. From RM5 per kg, with free pickup for regular business clients."
     />
     <meta
       name="keywords"
@@ -26,7 +26,7 @@
       26 Hillside Laundry | Tanjung Bungah & Georgetown | Best Laundry Near Me
       Penang
     </title>
-    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/styles.css?v=20261231" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -49,7 +49,7 @@
     />
     <meta
       property="og:description"
-      content="Top-rated laundry service in Penang. Pickup & delivery in Tanjung Bungah, Georgetown, Batu Ferringhi. Wash & fold from RM5+ per kg. Free pickup for business clients."
+      content="Top-rated laundry service in Penang. Pickup & delivery in Tanjung Bungah, Georgetown, Batu Ferringhi. Wash & fold from RM5 per kg. Free pickup for regular business clients."
     />
     <meta property="og:image" content="https://26hillsidelaundry.com.my/images/og-image.jpg" />
     <meta property="og:url" content="https://26hillsidelaundry.com.my" />
@@ -225,7 +225,7 @@
             "name": "Which areas do you provide pickup service?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "We provide pickup service from Batu Ferringhi to the Gurney area. For our valued business clients, we extend our service coverage all the way to Georgetown and surrounding areas!"
+              "text": "We pick up and deliver from Batu Ferringhi to the Gurney area, and in Georgetown, Monday to Saturday from 8am to 7pm. There is no pickup or delivery on Sunday."
             }
           },
           {
@@ -233,7 +233,15 @@
             "name": "How much does pickup and delivery cost?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Pickup and delivery costs RM5 per order. However, we offer complimentary pickup and delivery for our regular business clients."
+              "text": "From Batu Ferringhi to Gurney it costs RM5 each way, so RM10 for pickup and delivery. In Georgetown it costs RM10 each way, so RM20 for both. Pickup and delivery is free for our regular business clients."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is there a minimum weight?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "If you walk in to our shop, the minimum is 1kg. If you use our pickup and delivery service, the minimum is 2kg."
             }
           },
           {
@@ -241,7 +249,7 @@
             "name": "What's the turnaround time for laundry service?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Standard wash & fold service takes 24-48 hours for optimal care and quality. Same-day service is available for an additional RM10 per kg (applies to wash & fold and ironing services)."
+              "text": "Wash & fold takes 2 days at RM5 per kg, or next day at RM7.50 per kg. If you need it sooner, same day (8 hours) is RM10 per kg and express (4 hours) is RM15 per kg. Wash & ironing is available at the same speeds and is priced per item."
             }
           }
         ]
@@ -261,6 +269,7 @@
           <ul class="nav-links">
             <li><a href="#hero">Home</a></li>
             <li><a href="#services">Services</a></li>
+            <li><a href="/hotel-guests" data-umami-event="hotel_guest_click" data-umami-event-label="Nav">Hotel Guests</a></li>
             <li><a href="#customers">Who We Serve</a></li>
             <li><a href="#pricing">Pricing</a></li>
             <li><a href="#contact" class="btn">Contact Us</a></li>
@@ -275,6 +284,16 @@
     </header>
 
     <section class="hero" id="hero">
+      <div class="hotel-bar-wrap">
+        <a class="hotel-bar" href="/hotel-guests" data-umami-event="hotel_guest_click" data-umami-event-label="Hero Bar">
+          <i class="fas fa-concierge-bell" aria-hidden="true"></i>
+          <span>
+            <strong>Staying at a hotel? Start here</strong>
+            See prices and book a pickup from your hotel
+          </span>
+          <i class="fas fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
       <div class="container">
         <div class="hero-content">
           <h1>Penang Laundry Services - Wash & Fold | Penang</h1>
@@ -283,7 +302,6 @@
             family-owned business in Tanjung Bungah with over 15 years of
             experience. We offer professional wash and fold services to
             customers in Tanjung Tokong, Georgetown, and throughout Penang.
-            Pickup and delivery available for regular clients.
           </p>
           <div class="cta-buttons">
             <a href="#contact" class="btn btn-primary">Schedule Pickup</a>
@@ -357,6 +375,16 @@
           <p>Custom laundry solutions for diverse needs</p>
         </div>
         <div class="customers-grid">
+          <a class="customer-card" href="/hotel-guests" data-umami-event="hotel_guest_click" data-umami-event-label="Card">
+            <div class="customer-icon">
+              <i class="fas fa-suitcase"></i>
+            </div>
+            <h3>Hotel Guests</h3>
+            <p>
+              Leave your bag at reception and get it back clean. See prices and
+              book.
+            </p>
+          </a>
           <div class="customer-card">
             <div class="customer-icon">
               <i class="fas fa-home"></i>
@@ -407,37 +435,56 @@
           <h2>Simple Pricing</h2>
           <p>Transparent and affordable rates</p>
         </div>
+        <!-- Keep these prices the same as SPEEDS in js/booking.js -->
         <div class="pricing-grid">
           <div class="pricing-card">
-            <h3>Wash & Fold</h3>
-            <p class="price">RM5+ per kg</p>
-            <p>1kg minimum</p>
-            <ul>
-              <li>Professionally folded</li>
-              <li>Washed with premium detergent</li>
-              <li>Ironing available for extra charges</li>
+            <h3>Wash &amp; Fold</h3>
+            <p class="price">from RM5/kg</p>
+            <p>1kg minimum walk-in<br />2kg minimum with pickup &amp; delivery</p>
+            <ul class="speeds">
+              <li><span>2 days<small>48 hours</small></span><strong>RM5/kg</strong></li>
+              <li><span>Next day<small>24 hours</small></span><strong>RM7.50/kg</strong></li>
+              <li><span>Same day<small>8 hours</small></span><strong>RM10/kg</strong></li>
+              <li><span>Express<small>4 hours</small></span><strong>RM15/kg</strong></li>
+            </ul>
+          </div>
+          <div class="pricing-card">
+            <h3>Wash &amp; Ironing</h3>
+            <p class="price">from RM4/item</p>
+            <p>Price depends on the item<br />Hangers optional, RM1 each</p>
+            <ul class="speeds">
+              <li><span>2 days<small>48 hours</small></span><strong>from RM4</strong></li>
+              <li><span>Next day<small>24 hours</small></span><strong>from RM6</strong></li>
+              <li><span>Same day<small>8 hours</small></span><strong>from RM8</strong></li>
+              <li><span>Express<small>4 hours</small></span><strong>from RM10</strong></li>
             </ul>
           </div>
           <div class="pricing-card">
             <h3>Dry Cleaning</h3>
-            <p class="price">RM6+ per item</p>
-            <p>Per item</p>
+            <p class="price">from RM6/item</p>
+            <p>Price depends on the item</p>
             <ul>
               <li>Professional stain treatment</li>
               <li>Pressed and hung</li>
-              <li>Specialized Care</li>
+              <li>Specialized care</li>
             </ul>
           </div>
           <div class="pricing-card">
             <h3>Bedding</h3>
-            <p class="price">RM5+ per kg</p>
-            <p>1kg minimum</p>
+            <p class="price">from RM5/kg</p>
+            <p>1kg minimum walk-in<br />2kg minimum with pickup &amp; delivery</p>
             <ul>
               <li>All sizes available</li>
-              <li>Comforters & duvets</li>
+              <li>Comforters &amp; duvets</li>
               <li>Ironing available for extra charges</li>
             </ul>
           </div>
+        </div>
+        <div class="delivery-fees">
+          <h3>Pickup &amp; Delivery</h3>
+          <p>Batu Ferringhi to Gurney: <strong>RM5 each way</strong></p>
+          <p>Georgetown: <strong>RM10 each way</strong></p>
+          <p>Monday to Saturday, 8am-7pm. Free for regular business clients.</p>
         </div>
         <div class="pricing-note">
           <p>
@@ -550,9 +597,9 @@
             </div>
             <div class="faq-answer">
               <p>
-                We provide pickup service from Batu Ferringhi to the Gurney
-                area. For our valued business clients, we extend our service
-                coverage all the way to Georgetown and surrounding areas!
+                We pick up and deliver from Batu Ferringhi to the Gurney area,
+                and in Georgetown, Monday to Saturday from 8am to 7pm. There is
+                no pickup or delivery on Sunday.
               </p>
             </div>
           </div>
@@ -563,9 +610,22 @@
             </div>
             <div class="faq-answer">
               <p>
-                Pickup and delivery costs RM5 per order. However, we offer
-                complimentary pickup and delivery for our regular business
-                clients.
+                From Batu Ferringhi to Gurney it costs RM5 each way, so RM10 for
+                pickup and delivery. In Georgetown it costs RM10 each way, so
+                RM20 for both. Pickup and delivery is free for our regular
+                business clients.
+              </p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-question">
+              <h3>Is there a minimum weight?</h3>
+              <i class="fas fa-plus faq-icon"></i>
+            </div>
+            <div class="faq-answer">
+              <p>
+                If you walk in to our shop, the minimum is 1kg. If you use our
+                pickup and delivery service, the minimum is 2kg.
               </p>
             </div>
           </div>
@@ -576,9 +636,10 @@
             </div>
             <div class="faq-answer">
               <p>
-                Standard wash & fold service takes 24-48 hours for optimal care
-                and quality. Same-day service is available for an additional
-                RM10 per kg (applies to wash & fold and ironing services).
+                Wash &amp; fold takes 2 days at RM5 per kg, or next day at
+                RM7.50 per kg. If you need it sooner, same day (8 hours) is RM10
+                per kg and express (4 hours) is RM15 per kg. Wash &amp; ironing
+                is available at the same speeds and is priced per item.
               </p>
             </div>
           </div>
@@ -701,6 +762,6 @@
       </div>
     </footer>
 
-    <script src="js/script.js"></script>
+    <script src="js/script.js?v=20261231"></script>
   </body>
 </html>

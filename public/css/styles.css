@@ -198,7 +198,7 @@ nav {
 }
 /* Hero Section */
 .hero {
-    padding: 150px 0 100px;
+    padding: 120px 0 100px;
     background: linear-gradient(135deg, var(--secondary-color) 0%, var(--white) 100%);
     position: relative;
     overflow: hidden;
@@ -244,6 +244,49 @@ nav {
     0% { transform: translateY(0px); }
     50% { transform: translateY(-20px); }
     100% { transform: translateY(0px); }
+}
+
+/* Link to the hotel guest page */
+.hotel-bar-wrap {
+    max-width: 1200px;
+    margin: 0 auto 44px;
+    padding: 0 20px;
+}
+
+.hotel-bar {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 22px;
+    border-radius: 12px;
+    background: #ffc83d;
+    color: #0d2f66;
+    box-shadow: var(--box-shadow);
+    transition: var(--transition);
+}
+
+.hotel-bar:hover {
+    background: #ffd466;
+    transform: translateY(-2px);
+}
+
+.hotel-bar:focus-visible {
+    outline: 3px solid var(--primary-dark);
+    outline-offset: 3px;
+}
+
+.hotel-bar i:first-child {
+    font-size: 1.8rem;
+}
+
+.hotel-bar span {
+    flex: 1;
+    line-height: 1.4;
+}
+
+.hotel-bar strong {
+    display: block;
+    font-size: 1.2rem;
 }
 
 /* Services Section */
@@ -301,14 +344,14 @@ nav {
 
 .customers-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 30px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 20px;
 }
 
 .customer-card {
     background-color: var(--white);
     border-radius: var(--border-radius);
-    padding: 30px;
+    padding: 28px 18px;
     text-align: center;
     transition: var(--transition);
     box-shadow: var(--box-shadow);
@@ -349,14 +392,14 @@ nav {
 
 .pricing-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 30px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
 }
 
 .pricing-card {
     background-color: var(--secondary-color);
     border-radius: var(--border-radius);
-    padding: 40px 30px;
+    padding: 32px 20px;
     text-align: center;
     transition: var(--transition);
     box-shadow: var(--box-shadow);
@@ -373,7 +416,7 @@ nav {
 }
 
 .pricing-card .price {
-    font-size: 2.2rem;
+    font-size: 1.6rem;
     font-weight: 700;
     color: var(--primary-color);
     margin-bottom: 5px;
@@ -390,6 +433,37 @@ nav {
 
 .pricing-card li:last-child {
     border-bottom: none;
+}
+
+.pricing-card .speeds li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    text-align: left;
+}
+
+.speeds small {
+    display: block;
+    color: #555;
+}
+
+.speeds strong {
+    white-space: nowrap;
+}
+
+.delivery-fees {
+    margin-top: 30px;
+    padding: 26px 20px;
+    border-radius: var(--border-radius);
+    background-color: var(--secondary-color);
+    box-shadow: var(--box-shadow);
+    text-align: center;
+}
+
+.delivery-fees h3 {
+    margin-bottom: 6px;
+    color: var(--primary-dark);
 }
 
 .pricing-note {
@@ -582,10 +656,6 @@ nav {
     color: var(--white);
 }
 
-.faq-item.active .faq-icon {
-    transform: rotate(45deg);
-}
-
 .faq-answer {
     max-height: 0;
     overflow: hidden;
@@ -594,7 +664,7 @@ nav {
 }
 
 .faq-answer.active {
-    max-height: 200px;
+    max-height: 500px;
     transition: max-height 0.3s ease-in;
 }
 
@@ -775,6 +845,23 @@ footer {
 }
 
 /* Responsive Design */
+@media (max-width: 1099px) {
+    .customers-grid,
+    .pricing-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .customers-grid > a.customer-card {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 992px) {
+    .nav-links {
+        gap: 18px;
+    }
+}
+
 @media (max-width: 992px) {
     .hero-content h1 {
         font-size: 2.5rem;
@@ -847,6 +934,19 @@ footer {
 }
 
 @media (max-width: 576px) {
+    .customers-grid,
+    .pricing-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hotel-bar-wrap {
+        margin-bottom: 26px;
+    }
+
+    .hotel-bar {
+        padding: 16px;
+    }
+
     .section-header h2 {
         font-size: 2rem;
     }
