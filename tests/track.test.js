@@ -31,3 +31,13 @@ test('an event sent before Umami has loaded is kept until it has', () => {
   track('hotel_form_start');
   assert.deepEqual(sent, ['hotel_form_view', 'hotel_form_start']);
 });
+
+test('sends the ref with an event, even if Umami loads later', () => {
+  const sent = [];
+  const target = {};
+  const track = createTracker(target);
+  track('hotel_form_whatsapp', { ref: 'H-4821' });
+  target.umami = { track: (...args) => sent.push(args) };
+  track('hotel_form_view');
+  assert.deepEqual(sent, [['hotel_form_whatsapp', { ref: 'H-4821' }], ['hotel_form_view']]);
+});

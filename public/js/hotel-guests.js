@@ -142,7 +142,7 @@ document.addEventListener('DOMContentLoaded', () => {
         });
         const url = B.whatsappUrl(message);
         trackProgress();
-        track('hotel_form_whatsapp');
+        track('hotel_form_whatsapp', { ref });
         document.getElementById('message').textContent = message;
         document.getElementById('waLink').href = url;
         window.open(url, '_blank');

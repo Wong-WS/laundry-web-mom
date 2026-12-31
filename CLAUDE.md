@@ -20,7 +20,7 @@ This is a static website for "26 Hillside Laundry", a pickup/delivery laundry se
 │   │   ├── script.js   # Homepage: mobile navigation, testimonials, FAQ
 │   │   ├── booking.js  # Prices, pickup rules, WhatsApp message (no page code)
 │   │   ├── hotel-guests.js # Booking form behaviour
-│   │   └── track.js    # Umami events for the form (names only, never answers)
+│   │   └── track.js    # Umami events for the form (names and random ref, never answers)
 │   ├── images/         # Image assets (SVG logos, hero image, favicon)
 │   ├── robots.txt      # SEO robots file
 │   ├── sitemap.xml     # SEO sitemap

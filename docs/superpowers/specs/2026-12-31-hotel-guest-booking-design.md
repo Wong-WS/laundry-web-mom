@@ -144,7 +144,8 @@ Umami only, once per page visit each. The existing GA4 setup is left alone and
 the new page has no GA4:
 page view (automatic), `hotel_form_view`, `hotel_form_start`,
 `hotel_form_complete`, `hotel_form_whatsapp`. The homepage button sends
-`hotel_guest_click`. No form answers are attached. If analytics is blocked,
+`hotel_guest_click`. No form answers are attached. `hotel_form_whatsapp`
+carries the random Ref, so Refs in Umami can be matched with Refs in WhatsApp. If analytics is blocked,
 the form still works.
 
 ## Constraints
