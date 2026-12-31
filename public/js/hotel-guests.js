@@ -151,13 +151,6 @@ document.addEventListener('DOMContentLoaded', () => {
         document.getElementById('doneTitle').focus({ preventScroll: true });
     });
 
-    document.getElementById('changeBtn').addEventListener('click', () => {
-        done.hidden = true;
-        form.hidden = false;
-        form.scrollIntoView();
-        fields.name.focus({ preventScroll: true });
-    });
-
     new IntersectionObserver((entries, observer) => {
         if (!entries.some(entry => entry.isIntersecting)) return;
         track('hotel_form_view');

@@ -130,7 +130,8 @@ Photo reminders are on the page, not in the message.
 
 The Ref is random and marks chats that came from the form. After pressing
 Schedule Pickup, the page shows: press send in WhatsApp, leave the bag, send
-the photo. It also has a link to reopen WhatsApp if it didn't open.
+the photo. It also has a link to reopen WhatsApp if it didn't open, and asks
+guests to tell the owner in the chat if any details change.
 
 ## Tracking
 Umami only, once per page visit each. The existing GA4 setup is left alone and

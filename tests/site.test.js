@@ -35,6 +35,12 @@ test('cash guests are told to send a photo, not asked to describe the clothes', 
   assert.match(html, /<li id="cashStep" hidden>[\s\S]*?photo[\s\S]*?<\/li>/);
 });
 
+test('after booking, guests are told to message the owner about changes', () => {
+  const done = readPage('hotel-guests.html').split('id="done"')[1];
+  assert.match(done, /If any of your details change, please tell the owner in the\s+WhatsApp chat\./);
+  assert.doesNotMatch(done, /<button/);
+});
+
 test('form is safe when JavaScript is off or fails', () => {
   const html = readPage('hotel-guests.html');
   assert.match(html, /<button[^>]*type="submit"[^>]*\sdisabled/);
