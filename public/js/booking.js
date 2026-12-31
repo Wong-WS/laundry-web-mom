@@ -72,17 +72,17 @@
     function buildMessage(b) {
         const area = AREAS[b.area];
         const lines = [
-            `Hi! I'd like a laundry pickup. (Ref ${b.ref})`,
-            `Name: ${b.name}, Room ${b.room}`,
-            `Hotel: ${b.hotel}, ${area.label}`,
+            `Hi! I'd like a laundry pick up. (Ref ${b.ref})`,
+            `Name: ${b.name}`,
+            `Hotel: ${b.hotel}`,
+            `Room Number: ${b.room}`,
             `Service: ${SERVICES[b.service]}, ${SPEEDS[b.speed].label.toLowerCase()} (${priceText(b.speed, b.service)})`
         ];
         if (b.service === 'iron' && b.hangers) lines.push('Hangers: Yes please (RM1 each)');
         lines.push(`Pickup: ${formatDay(b.pickup)}, ${formatHour(b.pickup.getUTCHours())}`);
-        lines.push(`Delivery: ${area.fee} each way`);
-        lines.push(b.payment === 'Cash' ? "Payment: Cash. I'll send a photo of the shorts or trousers with the money in the pocket." : `Payment: ${b.payment}`);
+        lines.push(`Delivery: ${area.fee} each way (${area.label})`);
+        lines.push(`Payment: ${b.payment}`);
         if (b.notes) lines.push(`Notes: ${b.notes}`);
-        lines.push("I'll send a photo once the bag is at reception.");
         return lines.join('\n');
     }
 

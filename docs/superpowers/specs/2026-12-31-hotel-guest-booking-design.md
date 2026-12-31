@@ -117,14 +117,16 @@ clothes. The next-steps panel repeats the photo step for cash guests.
 ## WhatsApp message
 Sent to 60164759137 via `wa.me`, all values URL-encoded:
 
-    Hi! I'd like a laundry pickup. (Ref H-4821)
-    Name: Anna, Room 1208
-    Hotel: Example Hotel, Georgetown
+    Hi! I'd like a laundry pick up. (Ref H-4821)
+    Name: Anna
+    Hotel: Example Hotel
+    Room Number: 1208
     Service: Wash & Fold, next day (RM7.50/kg)
     Pickup: Mon 4 Jan, 10am
-    Delivery: RM10 each way
-    Payment: Cash. I'll send a photo of the shorts or trousers with the money in the pocket.
-    I'll send a photo once the bag is at reception.
+    Delivery: RM10 each way (Georgetown)
+    Payment: Cash
+
+Photo reminders are on the page, not in the message.
 
 The Ref is random and marks chats that came from the form. After pressing
 Schedule Pickup, the page shows: press send in WhatsApp, leave the bag, send
