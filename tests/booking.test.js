@@ -19,11 +19,20 @@ test('hours run 8am-7pm, Saturday too, and drop past times', () => {
 });
 test('cut-offs', () => {
   assert.equal(B.cutoffHour('express'), 15);
-  assert.equal(B.cutoffHour('same'), 11);
+  assert.equal(B.cutoffHour('same'), 12);
   assert.equal(B.cutoffHour('next'), null);
   assert.ok(B.isAvailable('express', 15) && !B.isAvailable('express', 16));
-  assert.ok(B.isAvailable('same', 11) && !B.isAvailable('same', 12));
+  assert.ok(B.isAvailable('same', 12) && !B.isAvailable('same', 13));
   assert.ok(B.isAvailable('next', 19) && B.isAvailable('two', 19));
+});
+test('same day is back before 8pm whatever the pickup time', () => {
+  for (const hour of [8, 12]) {
+    assert.equal(B.returnText(at(2027, 1, 4, hour), 'same'), 'Back at your hotel before 8pm, Mon 4 Jan.');
+  }
+});
+test('time shown for each speed', () => {
+  assert.deepEqual(['express', 'same', 'next', 'two'].map(B.timeText),
+    ['4 hours', 'In by 12pm, back by 8pm', '24 hours', '48 hours']);
 });
 test('return time, with Sunday moving to Monday', () => {
   assert.equal(B.returnText(at(2027, 1, 4, 10), 'express'), 'Back at your hotel before 2pm, Mon 4 Jan.');

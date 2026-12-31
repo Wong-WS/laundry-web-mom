@@ -104,6 +104,8 @@ redirect is a zone-level Redirect Rule in Cloudflare, not a file in this repo.
 - Prices live in `SPEEDS` in `booking.js` and are repeated in the tables on both
   pages; the FAQ is repeated in its JSON-LD block. The tests fail if they differ.
 - Minimum 1kg walk-in, 2kg with pickup and delivery. No Sunday pickup.
+- Same day means in by 12pm, back by 8pm (`cutoff` and `backBy` in `SPEEDS`), not
+  a number of hours. Faster is a special request agreed on WhatsApp.
 - CSS and JS are cached for 7 days. When one changes, update its `?v=` in both
   HTML files.
 - Hotel page tracking is Umami only; it has no GA4.

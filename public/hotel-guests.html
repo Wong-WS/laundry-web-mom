@@ -97,7 +97,7 @@
       <section class="guest-section tinted">
         <div class="container">
           <h2>Prices</h2>
-          <p class="lead">2kg minimum. Time starts when we collect your bag.</p>
+          <p class="lead">2kg minimum. Hours count from when we collect your bag.</p>
           <!-- Keep these prices the same as SPEEDS in js/booking.js -->
           <table class="price-table">
             <thead>
@@ -114,7 +114,7 @@
                 <td>from RM10/item</td>
               </tr>
               <tr>
-                <th scope="row">Same day<small>8 hours</small></th>
+                <th scope="row">Same day<small>In by 12pm, back by 8pm</small></th>
                 <td>RM10/kg</td>
                 <td>from RM8/item</td>
               </tr>
@@ -130,6 +130,11 @@
               </tr>
             </tbody>
           </table>
+          <p class="table-note">
+            Special requests are possible. For example, same day with pickup at
+            8am and delivery by 4pm. Tell us when you book and we'll confirm on
+            WhatsApp.
+          </p>
           <p class="table-note">Hangers for ironed clothes are optional, RM1 each.</p>
           <div class="facts">
             <div>
@@ -217,6 +222,11 @@
                   <label><input type="radio" name="speed" value="two" /><strong>2 days</strong><small></small></label>
                 </div>
               </fieldset>
+              <p class="service-note">
+                Special requests are possible. For example, same day with pickup
+                at 8am and delivery by 4pm. Write yours under "Anything else?"
+                below and we'll confirm on WhatsApp.
+              </p>
               <p class="return-time" id="returnTime" aria-live="polite"></p>
             </fieldset>
 
@@ -285,8 +295,8 @@
       </div>
     </footer>
 
-    <script src="/js/booking.js?v=20261231c"></script>
+    <script src="/js/booking.js?v=20261231d"></script>
     <script src="/js/track.js?v=20261231b"></script>
-    <script src="/js/hotel-guests.js?v=20261231d"></script>
+    <script src="/js/hotel-guests.js?v=20261231e"></script>
   </body>
 </html>

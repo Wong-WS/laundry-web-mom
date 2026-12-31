@@ -22,6 +22,20 @@ test('hotel page facts', () => {
   }
 });
 
+test('both pages show the same-day times', () => {
+  const label = `Same day<small>${B.timeText('same')}</small>`;
+  assert.equal(readPage('hotel-guests.html').split(label).length - 1, 1);
+  assert.equal(read('index.html').split(label).length - 1, 2);
+  assert.doesNotMatch(read('index.html'), /\b8 hours/);
+});
+
+test('guests are told special requests are possible, in the prices and in the form', () => {
+  const [info, form] = readPage('hotel-guests.html').split('id="book"');
+  for (const part of [info, form]) {
+    assert.match(plain(part), /Special requests are possible\. For example, same day with pickup at 8am and delivery by 4pm\./);
+  }
+});
+
 test('payment comes before prices', () => {
   const beforePrices = readPage('hotel-guests.html').split('<table')[0];
   assert.match(beforePrices, /How to pay[\s\S]*pocket of a pair of shorts or trousers/);

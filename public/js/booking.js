@@ -15,7 +15,7 @@
 
     const SPEEDS = {
         express: { label: 'Express', hours: 4, fold: 'RM15/kg', iron: 'from RM10/item' },
-        same: { label: 'Same day', hours: 8, fold: 'RM10/kg', iron: 'from RM8/item' },
+        same: { label: 'Same day', cutoff: 12, backBy: 20, fold: 'RM10/kg', iron: 'from RM8/item' },
         next: { label: 'Next day', hours: 24, fold: 'RM7.50/kg', iron: 'from RM6/item' },
         two: { label: '2 days', hours: 48, fold: 'RM5/kg', iron: 'from RM4/item' }
     };
@@ -47,7 +47,12 @@
         return days;
     }
 
-    const cutoffHour = speedId => (SPEEDS[speedId].hours < 24 ? CLOSE - SPEEDS[speedId].hours : null);
+    // Latest pickup hour, or null if any pickup time works.
+    function cutoffHour(speedId) {
+        const { cutoff, hours } = SPEEDS[speedId];
+        if (cutoff) return cutoff;
+        return hours < 24 ? CLOSE - hours : null;
+    }
 
     function isAvailable(speedId, hour) {
         const cutoff = cutoffHour(speedId);
@@ -58,8 +63,14 @@
     const formatDay = d => `${WEEKDAYS[d.getUTCDay()]} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`;
     const formatHour = h => `${h % 12 || 12}${h < 12 ? 'am' : 'pm'}`;
 
+    function timeText(speedId) {
+        const { cutoff, backBy, hours } = SPEEDS[speedId];
+        return backBy ? `In by ${formatHour(cutoff)}, back by ${formatHour(backBy)}` : `${hours} hours`;
+    }
+
     function returnText(pickup, speedId) {
-        const due = new Date(pickup.getTime() + SPEEDS[speedId].hours * HOUR);
+        const { backBy, hours } = SPEEDS[speedId];
+        const due = new Date(pickup.getTime() + (backBy ? backBy - pickup.getUTCHours() : hours) * HOUR);
         if (due.getUTCDay() === SUNDAY) {
             const monday = new Date(due.getTime() + DAY);
             return `We don't deliver on Sundays, so this comes back on ${formatDay(monday)}.`;
@@ -95,6 +106,6 @@
 
     return {
         SPEEDS, penangNow, pickupDays, pickupHours, cutoffHour, isAvailable, priceText,
-        returnText, formatDay, formatHour, makeRef, buildMessage, whatsappUrl
+        timeText, returnText, formatDay, formatHour, makeRef, buildMessage, whatsappUrl
     };
 });
