@@ -88,7 +88,7 @@ Georgetown. Hangers for ironed clothes: optional, RM1 each.
   tell the owner which ones in the chat. The form doesn't ask for items
 - If Wash & Ironing: return on hangers, RM1 each (optional checkbox). Adds
   "Hangers: Yes please (RM1 each)" to the message
-- Pickup date and time, then speed. Below it: "Back at your hotel before 2pm,
+- Pickup day, then speed, then pickup time (hidden for Same day). Below it: "Back at your hotel before 2pm,
   Mon 4 Jan" (pickup time plus the service hours)
 - Payment method
 - Notes (optional)
@@ -108,8 +108,11 @@ clothes. The next-steps panel repeats the photo step for cash guests.
 
 - Hours confirmed by the owner on 2026-12-31; they replace the Saturday 5pm
   finish on her older price list.
-- Same day: guests leave the bag at reception before 12pm and it's back by 8pm
-  (owner, 2026-12-31). The form, price table and WhatsApp note all say so.
+- Same day: guests leave the bag at reception or concierge before 12pm and it's
+  back by 8pm (owner, 2026-12-31). No time to choose; the message says "before
+  12pm". A note tells guests who need an exact return time to ask the owner.
+- Speeds close for today once their cut-off passes; Express offers times up to
+  3pm.
 - The shop opens Sunday 8am-12pm, but there is no Sunday pickup or delivery.
   The page says so.
 - Past times can't be chosen. Speeds that can't be met are disabled with the

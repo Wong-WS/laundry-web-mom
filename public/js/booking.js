@@ -29,9 +29,11 @@
 
     const penangNow = epochMs => new Date(epochMs + 8 * HOUR);
 
-    function pickupHours(day, now) {
+    // Hours still open on a day, up to the speed's cut-off if one is given.
+    function pickupHours(day, now, speedId) {
+        const last = (speedId && cutoffHour(speedId)) || CLOSE;
         const hours = [];
-        for (let h = OPEN; h <= CLOSE; h++) {
+        for (let h = OPEN; h <= last; h++) {
             if (day.getTime() + h * HOUR > now.getTime()) hours.push(h);
         }
         return hours;
@@ -50,10 +52,7 @@
     // Latest pickup hour for a speed, or null if any pickup time works.
     const cutoffHour = speedId => SPEEDS[speedId].cutoff;
 
-    function isAvailable(speedId, hour) {
-        const cutoff = cutoffHour(speedId);
-        return cutoff === null || hour <= cutoff;
-    }
+    const isAvailable = (speedId, day, now) => pickupHours(day, now, speedId).length > 0;
 
     const priceText = (speedId, service) => SPEEDS[speedId][service];
     const formatDay = d => `${WEEKDAYS[d.getUTCDay()]} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`;
@@ -62,7 +61,7 @@
     function returnText(pickup, speedId) {
         // Same day has fixed times, whatever the pickup hour.
         if (speedId === 'same') {
-            return `Leave your bag at reception before 12pm. Back at your hotel by 8pm, ${formatDay(pickup)}.`;
+            return `Leave your bag at reception or concierge before 12pm. Back at your hotel by 8pm, ${formatDay(pickup)}.`;
         }
         const due = new Date(pickup.getTime() + SPEEDS[speedId].hours * HOUR);
         if (due.getUTCDay() === SUNDAY) {
@@ -84,14 +83,15 @@
             `Service: ${SERVICES[b.service]}, ${SPEEDS[b.speed].label.toLowerCase()} (${priceText(b.speed, b.service)})`
         ];
         if (b.service === 'iron' && b.hangers) lines.push('Hangers: Yes please (RM1 each)');
-        lines.push(`Pickup: ${formatDay(b.pickup)}, ${formatHour(b.pickup.getUTCHours())}`);
+        const time = b.speed === 'same' ? 'before 12pm' : formatHour(b.pickup.getUTCHours());
+        lines.push(`Pickup: ${formatDay(b.pickup)}, ${time}`);
         lines.push(`Delivery: ${area.fee} each way (${area.label})`);
         lines.push(`Payment: ${b.payment}`);
         if (b.notes) lines.push(`Notes: ${b.notes}`);
         lines.push('', 'Note to guest:');
         lines.push('- When you drop off your bag, take a photo of it and send it here.');
         if (b.speed === 'same') {
-            lines.push('- Same day: leave your bag at reception before 12pm. It comes back by 8pm.');
+            lines.push('- Same day: leave your bag at reception or concierge before 12pm. It comes back by 8pm.');
         }
         if (b.payment === 'Cash') {
             lines.push('- Paying cash: put the money in a shorts or trouser pocket, take a photo of it and send it here. Your change comes back in the same pocket.');

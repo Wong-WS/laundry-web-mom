@@ -325,6 +325,10 @@ button:focus-visible {
     background: #fff5d9;
 }
 
+.same-day-note {
+    margin: 14px 0 0;
+}
+
 .note a {
     text-decoration: underline;
 }

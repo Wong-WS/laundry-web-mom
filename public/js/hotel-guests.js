@@ -10,7 +10,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const now = () => B.penangNow(Date.now());
     const text = name => fields[name].value.trim();
-    const pickup = () => new Date(Number(fields.day.value) + Number(fields.time.value) * HOUR);
+    const day = () => new Date(Number(fields.day.value));
+    // Same day has no time to choose: the bag must be ready by the cut-off.
+    const pickupHour = () => (fields.speed.value === 'same' ? B.cutoffHour('same') : Number(fields.time.value));
+    const pickup = () => new Date(day().getTime() + pickupHour() * HOUR);
 
     function fillSelect(select, options) {
         const previous = select.value;
@@ -29,19 +32,32 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function updateTimes() {
-        const day = new Date(Number(fields.day.value));
-        fillSelect(fields.time, B.pickupHours(day, now()).map(hour => [hour, B.formatHour(hour)]));
+        const hours = B.pickupHours(day(), now(), fields.speed.value);
+        fillSelect(fields.time, hours.map(hour => [hour, B.formatHour(hour)]));
     }
 
-    function updateSpeeds() {
-        const hour = Number(fields.time.value);
+    function closedText(speedId) {
+        return speedId === 'same'
+            ? 'Too late for today: leave it before 12pm'
+            : `Too late for today: needs pickup by ${B.formatHour(B.cutoffHour(speedId))}`;
+    }
+
+    // Closes speeds that are past their cut-off, then refreshes the times.
+    // Runs only when the day or speed changes, or the pickup has passed.
+    // Running on every change could quietly alter the guest's booking.
+    function updatePickup() {
         for (const input of fields.speed) {
-            const available = B.isAvailable(input.value, hour);
-            input.disabled = !available;
-            input.parentElement.querySelector('small').textContent = available
-                ? `${B.SPEEDS[input.value].time}, ${B.priceText(input.value, fields.service.value)}`
-                : `Needs pickup by ${B.formatHour(B.cutoffHour(input.value))} on this day`;
-            if (!available && input.checked) fields.speed.value = 'next';
+            input.disabled = !B.isAvailable(input.value, day(), now());
+            if (input.disabled && input.checked) fields.speed.value = 'next';
+        }
+        updateTimes();
+    }
+
+    function updateSpeedText() {
+        for (const input of fields.speed) {
+            input.parentElement.querySelector('small').textContent = input.disabled
+                ? closedText(input.value)
+                : `${B.SPEEDS[input.value].time}, ${B.priceText(input.value, fields.service.value)}`;
         }
         document.getElementById('returnTime').textContent = B.returnText(pickup(), fields.speed.value);
     }
@@ -50,15 +66,16 @@ document.addEventListener('DOMContentLoaded', () => {
         const ironing = fields.service.value === 'iron';
         document.getElementById('hangersField').hidden = !ironing;
         document.getElementById('someIroning').hidden = ironing;
+        const sameDay = fields.speed.value === 'same';
+        document.getElementById('timeField').hidden = sameDay;
+        document.getElementById('sameDayNote').hidden = !sameDay;
         const cash = fields.payment.value === 'Cash';
         document.getElementById('cashFields').hidden = !cash;
         document.getElementById('cashStep').hidden = !cash;
     }
 
-    // Times refresh only when the day changes or the chosen time has passed.
-    // Refreshing on every change could quietly move the guest's pickup.
     function update() {
-        updateSpeeds();
+        updateSpeedText();
         updateOptionalFields();
     }
 
@@ -83,17 +100,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // The page may have been open for hours, so check the time again before sending.
     function pickupHasPassed() {
-        if (pickup().getTime() > now().getTime()) return false;
+        const open = B.pickupHours(day(), now(), fields.speed.value);
+        if (open.includes(pickupHour())) return false;
         const speedBefore = fields.speed.value;
         updateDays();
-        updateTimes();
+        updatePickup();
         update();
         let message = 'That pickup time has passed. Please choose another.';
         if (fields.speed.value !== speedBefore) {
             message += ` ${B.SPEEDS[speedBefore].label} can't be done that late, so we've selected Next day.`;
         }
-        showError(fields.time, message);
-        fields.time.focus();
+        const field = fields.speed.value === 'same' ? fields.day : fields.time;
+        showError(field, message);
+        field.focus();
         return true;
     }
 
@@ -108,9 +127,9 @@ document.addEventListener('DOMContentLoaded', () => {
         trackProgress();
     });
     form.addEventListener('change', event => {
-        if (event.target === fields.day) {
+        if (event.target === fields.day || event.target.name === 'speed') {
             clearError(fields.time);
-            updateTimes();
+            updatePickup();
         }
         update();
         trackProgress();
@@ -160,7 +179,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }).observe(form);
 
     updateDays();
-    updateTimes();
+    updatePickup();
     update();
     document.getElementById('submitBtn').disabled = false;
     document.getElementById('formFallback').hidden = true;

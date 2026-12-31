@@ -26,6 +26,11 @@ test('hotel page explains the same day times', () => {
   assert.match(readPage('hotel-guests.html'), /Same day<small>Leave it before 12pm, back by 8pm<\/small>/);
 });
 
+test('same day guests are told to ask the owner about exact times', () => {
+  const note = readPage('hotel-guests.html').match(/<p[^>]*id="sameDayNote"[^>]*>([\s\S]*?)<\/p>/)?.[1] ?? '';
+  assert.equal(plain(note), 'Need it back by an exact time? For example, leave it at 8am and get it back by 4pm sharp. Please tell the owner in the WhatsApp chat so they can confirm.');
+});
+
 test('payment comes before prices', () => {
   const beforePrices = readPage('hotel-guests.html').split('<table')[0];
   assert.match(beforePrices, /How to pay[\s\S]*pocket of a pair of shorts or trousers/);

@@ -29,7 +29,7 @@
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
     />
     <link rel="stylesheet" href="/css/styles.css?v=20261231" />
-    <link rel="stylesheet" href="/css/hotel-guests.css?v=20261231b" />
+    <link rel="stylesheet" href="/css/hotel-guests.css?v=20261231c" />
   </head>
   <body>
     <header>
@@ -198,15 +198,9 @@
                 <input type="checkbox" name="hangers" />
                 <span><strong>Return my clothes on hangers</strong> (optional)<small>RM1 per hanger</small></span>
               </label>
-              <div class="field-pair">
-                <div class="form-group">
-                  <label for="day">Pickup day</label>
-                  <select id="day" name="day"></select>
-                </div>
-                <div class="form-group">
-                  <label for="time">Pickup time</label>
-                  <select id="time" name="time"></select>
-                </div>
+              <div class="form-group">
+                <label for="day">Pickup day</label>
+                <select id="day" name="day"></select>
               </div>
               <fieldset class="choice-group">
                 <legend>How fast do you need it?</legend>
@@ -217,7 +211,16 @@
                   <label><input type="radio" name="speed" value="two" /><strong>2 days</strong><small></small></label>
                 </div>
               </fieldset>
+              <div class="form-group" id="timeField">
+                <label for="time">Pickup time</label>
+                <select id="time" name="time"></select>
+              </div>
               <p class="return-time" id="returnTime" aria-live="polite"></p>
+              <p class="note same-day-note" id="sameDayNote" hidden>
+                <strong>Need it back by an exact time?</strong> For example,
+                leave it at 8am and get it back by 4pm sharp. Please tell the
+                owner in the WhatsApp chat so they can confirm.
+              </p>
             </fieldset>
 
             <fieldset>
